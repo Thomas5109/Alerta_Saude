@@ -20,6 +20,7 @@ import { loginStyles as styles } from '../theme/loginStyles';
 export default function LoginScreen() {
     const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
     const { identificador, setIdentificador, senha, setSenha, carregando, erro, handleLogin } = useLogin();
+    const isVersaoWeb = Platform.OS === 'web';
 
     async function entrar() {
         if (await handleLogin()) {
@@ -118,6 +119,16 @@ export default function LoginScreen() {
                             Use seu CPF ou e-mail e a senha informados no cadastro.
                         </Text>
                     </View>
+
+                    {isVersaoWeb && (
+                        <Text
+                            style={styles.avisoDemonstracao}
+                            accessibilityRole="text"
+                        >
+                            Esta build Web é uma versão de demonstração do aplicativo, 
+                            por conta disso algumas funções desta versão não iram funcionar de forma apropriada.
+                        </Text>
+                    )}
                 </ScrollView>
             </KeyboardAvoidingView>
         </SafeAreaView>

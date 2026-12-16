@@ -134,4 +134,13 @@ export const loginStyles = StyleSheet.create({
     fontWeight: "800",
     color: colors.primary,
   },
+
+  avisoDemonstracao: {
+    color: colors.error, 
+    fontSize: 13,
+    fontWeight: '600',
+    textAlign: 'center',
+    marginTop: 16,
+  },
+
 });

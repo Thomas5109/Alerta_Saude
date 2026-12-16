@@ -120,29 +120,8 @@ export default function PressaoScreen() {
             sistolicaNormalizada >= LIMIAR_CRISE_SISTOLICA_MMHG ||
             diastolicaNormalizada >= LIMIAR_CRISE_DIASTOLICA_MMHG;
 
-        if (isCritico) {
-            Alert.alert(
-                'Atenção: Crise Hipertensiva',
-                `A medição de ${sistolicaNormalizada}/${diastolicaNormalizada} mmHg apresenta alto risco. Tem certeza que digitou corretamente?`,
-                [
-                    { text: 'Não, vou corrigir', style: 'cancel' },
-                    {
-                        text: 'Sim, salvar',
-                        style: 'destructive',
-                        onPress: () =>
-                            void registrarNoBancoOffline(
-                                sistolicaNormalizada,
-                                diastolicaNormalizada,
-                                true,
-                            ),
-                    },
-                ],
-            );
-            return;
-        }
-
-        void registrarNoBancoOffline(sistolicaNormalizada, diastolicaNormalizada, false);
-    }
+        void registrarNoBancoOffline(sistolicaNormalizada, diastolicaNormalizada, isCritico);
+   }
 
     return (
         <MainScreenLayout>
